@@ -31,7 +31,7 @@ def get_window(year, mon, mday, hist):
         else:
             nmon = mon+1
         window = pd.concat([window, hist[(hist['month'] == nmon) & (hist['day'] <= 7-(m_days[mon-1]-mday))]])
-        end = window[window['month'] == mon+1]['date'].max()
+        end = window[window['month'] == nmon]['date'].max()
     
     return window, datetime.strptime(start, "%Y-%m-%d"), datetime.strptime(end, "%Y-%m-%d")
 
