@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seattle weather</title>
+<style>
+  body { font-family: "DejaVu Sans", Verdana, sans-serif; max-width: 1100px; margin: 2rem auto; padding: 0 1rem; background: #fff; color: #222; }
+  img { width: 100%; height: auto; }
+  input, button { font: inherit; padding: .3rem .6rem; }
+</style>
+<h1>Seattle weather</h1>
+<p>
+  <button id="prev">Previous day</button>
+  <input type="date" id="date" aria-label="Date">
+  <button id="next">Next day</button>
+</p>
+<img id="day" alt="Histograms of highs and lows for the chosen date">
+<p>Today’s values are a forecast. Past days are station readings.</p>
+<img src="year.png" alt="This year’s temperature and cumulative rain compared with history">
+<script src="latest.js"></script>
+<script>
+  const input = document.getElementById("date");
+  input.min = latest.slice(0, 4) + "-01-01";
+  input.max = input.value = latest;
+  function show() {
+    if (input.value) document.getElementById("day").src = "days/" + input.value + ".png";
+  }
+  function step(n) {
+    const d = new Date(input.value || latest);
+    d.setUTCDate(d.getUTCDate() + n);
+    const s = d.toISOString().slice(0, 10);
+    if (s >= input.min && s <= input.max) { input.value = s; show(); }
+  }
+  input.onchange = show;
+  document.getElementById("prev").onclick = () => step(-1);
+  document.getElementById("next").onclick = () => step(1);
+  show();
+</script>
+</html>
