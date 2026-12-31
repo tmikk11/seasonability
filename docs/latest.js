@@ -1,1 +1,1 @@
-const latest = "2026-12-30";
+const latest = "2026-12-31";
